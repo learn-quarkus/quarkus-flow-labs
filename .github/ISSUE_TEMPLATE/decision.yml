@@ -1,0 +1,50 @@
+name: Decision
+description: Propose a project, editorial, or architecture decision
+title: "[Decision] "
+labels:
+  - type:decision
+body:
+  - type: input
+    id: parent
+    attributes:
+      label: Parent issue
+      description: Link the parent issue or decision that this work supports.
+      placeholder: "#123"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Decision to make
+      description: State one concrete question that needs an explicit answer.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and constraints
+      description: Record the evidence, constraints, and prior agreements that shape the decision.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options considered
+      description: Describe viable options and their tradeoffs without silently selecting one.
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Recommendation
+      description: Recommend an option and explain why. This remains a proposal until explicitly approved.
+    validations:
+      required: true
+  - type: textarea
+    id: approval
+    attributes:
+      label: Approval record
+      description: Link or quote the explicit approval after it is received.
+      placeholder: Pending
+    validations:
+      required: true

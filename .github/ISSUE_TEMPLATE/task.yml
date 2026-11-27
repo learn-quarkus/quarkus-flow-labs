@@ -1,0 +1,56 @@
+name: Task
+description: Propose a reviewable project deliverable
+title: "[Task] "
+labels:
+  - type:task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a parent issue for a larger outcome and native GitHub sub-issues for independently reviewable deliverables.
+  - type: input
+    id: parent
+    attributes:
+      label: Parent issue
+      description: Link the parent issue, or explain why this is a top-level task.
+      placeholder: "#123"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Explain the problem and why this work is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: State what is included and explicitly excluded.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Provide observable, testable completion criteria.
+      placeholder: |
+        - [ ] Criterion one
+        - [ ] Criterion two
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation
+      description: Describe how the completed work will be verified.
+    validations:
+      required: true
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Decisions required
+      description: List unresolved choices that require explicit approval. Write "None" if there are none.
+    validations:
+      required: true
