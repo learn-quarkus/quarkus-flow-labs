@@ -1,0 +1,56 @@
+name: Technical spike
+description: Define a time-boxed investigation that reduces technical uncertainty
+title: "[Spike] "
+labels:
+  - type:spike
+body:
+  - type: input
+    id: parent
+    attributes:
+      label: Parent issue
+      description: Link the parent feasibility or implementation issue.
+      placeholder: "#123"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: State the uncertainty this spike must resolve.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Boundaries
+      description: Define the time box, allowed dependencies, and work that is out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: experiment
+    attributes:
+      label: Experiment
+      description: Describe the smallest experiment capable of answering the question.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Required evidence
+      description: List the commands, tests, output, or measurements that must be captured.
+    validations:
+      required: true
+  - type: textarea
+    id: exit
+    attributes:
+      label: Exit criteria
+      description: Define what constitutes supported, unsupported, or inconclusive.
+    validations:
+      required: true
+  - type: checkboxes
+    id: disposable
+    attributes:
+      label: Code status
+      options:
+        - label: I understand that spike code is disposable unless a later issue explicitly promotes it into a lab.
+          required: true
