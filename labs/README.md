@@ -1,0 +1,13 @@
+# Hands-on labs
+
+This directory will contain the five-stage, 75-minute Quarkus Flow learning path.
+
+| Stage | Topic | Target time |
+|---|---|---:|
+| 1 | First workflow | 10 minutes |
+| 2 | Deterministic incident triage | 15 minutes |
+| 3 | AI-assisted analysis | 15 minutes |
+| 4 | Event-driven approval | 20 minutes |
+| 5 | Durable execution and recovery | 15 minutes |
+
+The stages modify one evolving application. They do not contain separate copies of the Java project. The completed hands-on state belongs in [`solution/`](../solution/README.md).
