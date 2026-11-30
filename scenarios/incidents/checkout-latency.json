@@ -1,0 +1,5 @@
+{
+  "incidentId": "INC-1001",
+  "service": "checkout",
+  "summary": "Checkout requests are responding more slowly than expected."
+}
