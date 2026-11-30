@@ -8,7 +8,7 @@ Its scope is limited to the concepts required by the 75-minute path. Advanced sh
 
 The solution uses:
 
-- OpenJDK 21;
+- OpenJDK 21 or newer, compiling to Java 21 bytecode;
 - Maven 3.9.10 through the supplied wrapper;
 - Quarkus 3.40.1.2; and
 - Quarkus Flow 1.4.0.
