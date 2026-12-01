@@ -1,0 +1,10 @@
+{
+  "analysisSummary": "Repeated payment authorization attempts are failing.",
+  "probableCause": "The payment gateway may be rejecting authorization requests.",
+  "confidence": 0.82,
+  "risk": "HIGH",
+  "evidence": [
+    "Payment authorization failed repeatedly."
+  ],
+  "recommendedRunbook": "restart payments now"
+}
