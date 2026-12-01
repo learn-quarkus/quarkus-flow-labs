@@ -5,7 +5,7 @@ This directory contains the five-stage, 75-minute Quarkus Flow learning path.
 | Stage | Topic | Target time |
 |---|---|---:|
 | 1 | [First workflow](01-first-workflow/README.md) | 10 minutes |
-| 2 | Deterministic incident triage | 15 minutes |
+| 2 | [Deterministic incident triage](02-deterministic-triage/README.md) | 15 minutes |
 | 3 | AI-assisted analysis | 15 minutes |
 | 4 | Event-driven approval | 20 minutes |
 | 5 | Durable execution and recovery | 15 minutes |
