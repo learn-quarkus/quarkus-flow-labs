@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.Map;
 
 import jakarta.inject.Inject;
@@ -14,13 +15,9 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import io.quarkus.test.junit.QuarkusTest;
-import io.serverlessworkflow.impl.WorkflowModel;
 
 @QuarkusTest
 class IncidentWorkflowTest {
-
-    private static final Path SCENARIO = Path.of(
-            "..", "scenarios", "incidents", "checkout-latency.json");
 
     @Inject
     IncidentWorkflow workflow;
@@ -29,19 +26,56 @@ class IncidentWorkflowTest {
     ObjectMapper objectMapper;
 
     @Test
-    void receivesTheCheckoutIncident() throws IOException {
-        Map<String, Object> incident = objectMapper.readValue(
-                SCENARIO.toFile(), new TypeReference<>() {
+    void routesCriticalIncidentsToImmediateResponse() throws IOException {
+        assertRoute(
+                "payment-failure.json",
+                Severity.CRITICAL,
+                TriageRoute.IMMEDIATE_RESPONSE);
+    }
+
+    @Test
+    void routesHighIncidentsToPriorityReview() throws IOException {
+        assertRoute(
+                "checkout-latency.json",
+                Severity.HIGH,
+                TriageRoute.PRIORITY_REVIEW);
+    }
+
+    @Test
+    void routesUnknownSymptomsToManualReview() throws IOException {
+        assertRoute(
+                "inventory-mismatch.json",
+                Severity.MEDIUM,
+                TriageRoute.MANUAL_REVIEW);
+    }
+
+    private void assertRoute(
+            String fixture,
+            Severity expectedSeverity,
+            TriageRoute expectedRoute) throws IOException {
+        Incident incident = loadIncident(fixture);
+
+        TriagedIncident result = workflow.startInstance(incident)
+                .await().atMost(Duration.ofSeconds(10))
+                .as(TriagedIncident.class)
+                .orElseThrow();
+
+        assertEquals(incident.incidentId(), result.incidentId());
+        assertEquals(incident.service(), result.service());
+        assertEquals(incident.summary(), result.summary());
+        assertEquals(expectedSeverity, result.severity());
+        assertEquals(expectedRoute, result.triageRoute());
+    }
+
+    private Incident loadIncident(String fixture) throws IOException {
+        Path scenario = Path.of("..", "scenarios", "incidents", fixture);
+        Map<String, String> input = objectMapper.readValue(
+                scenario.toFile(), new TypeReference<>() {
                 });
 
-        WorkflowModel result = workflow.instance(incident).start().join();
-        Map<String, Object> output = result.asMap().orElseThrow();
-
-        assertEquals("INC-1001", output.get("incidentId"));
-        assertEquals("checkout", output.get("service"));
-        assertEquals(
-                "Checkout requests are responding more slowly than expected.",
-                output.get("summary"));
-        assertEquals("RECEIVED", output.get("triageStatus"));
+        return new Incident(
+                input.get("incidentId"),
+                input.get("service"),
+                input.get("summary"));
     }
 }
