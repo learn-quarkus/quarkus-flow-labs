@@ -13,3 +13,32 @@ Stage 1 uses [`incidents/checkout-latency.json`](incidents/checkout-latency.json
 - `summary` provides a short, human-readable description of the observed symptom.
 
 These are the only fields in the Stage 1 contract. Severity, classification, logs, metrics, AI analysis, approval data, and workflow state are introduced only when a later approved stage needs them.
+
+## Stage 2 deterministic triage contract
+
+Stage 2 keeps the three-field incident contract and adds deterministic outcomes to workflow state:
+
+- `severity` is the result of ordered Java classification policy.
+- `triageRoute` is selected by the Quarkus Flow branch for that severity.
+
+Rules inspect the normalized `summary` case-insensitively. The first matching rule wins:
+
+| Priority | Summary contains | `severity` | `triageRoute` |
+|---:|---|---|---|
+| 1 | `unavailable`, `failure`, or `failed` | `CRITICAL` | `IMMEDIATE_RESPONSE` |
+| 2 | `slow` or `latency` | `HIGH` | `PRIORITY_REVIEW` |
+| 3 | no known symptom | `MEDIUM` | `MANUAL_REVIEW` |
+
+Critical keywords take precedence when a summary also contains a high-severity keyword. Matching is intentionally simple and transparent for the learning exercise; it does not interpret negation or replace production incident policy.
+
+The fallback assigns `MEDIUM` so the workflow has three concise branches. Routing it to `MANUAL_REVIEW` makes clear that this is conservative tutorial policy rather than a confident production severity judgment.
+
+### Expected fixture outcomes
+
+| Fixture | Expected severity | Expected route |
+|---|---|---|
+| [`incidents/payment-failure.json`](incidents/payment-failure.json) | `CRITICAL` | `IMMEDIATE_RESPONSE` |
+| [`incidents/checkout-latency.json`](incidents/checkout-latency.json) | `HIGH` | `PRIORITY_REVIEW` |
+| [`incidents/inventory-mismatch.json`](incidents/inventory-mismatch.json) | `MEDIUM` | `MANUAL_REVIEW` |
+
+Every `incidentId` remains a domain identifier independent of the workflow engine's instance identifier.

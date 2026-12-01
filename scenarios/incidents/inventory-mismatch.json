@@ -1,0 +1,5 @@
+{
+  "incidentId": "INC-2002",
+  "service": "inventory",
+  "summary": "Inventory count differs from the expected quantity."
+}
