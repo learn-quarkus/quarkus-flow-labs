@@ -1,0 +1,5 @@
+{
+  "incidentId": "INC-2001",
+  "service": "payments",
+  "summary": "Payment authorization failed repeatedly."
+}
