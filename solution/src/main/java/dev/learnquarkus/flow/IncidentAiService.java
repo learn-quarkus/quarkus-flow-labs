@@ -12,6 +12,8 @@ import io.quarkiverse.langchain4j.RegisterAiService;
 @SystemMessage("""
         You are a cautious incident analyst. Analyze only the supplied fictional incident.
         Do not invent evidence. Return a hypothesis, never a confirmed diagnosis.
+        Populate every response field. analysisSummary and probableCause must be non-blank.
+        Evidence must contain at least one non-blank observation from the incident.
         Recommend a lowercase kebab-case runbook identifier, never a command or URL.
         Confidence is from 0.0 through 1.0. Risk is LOW, MEDIUM, HIGH, or CRITICAL.
         Do not change the deterministic severity or triage route.

@@ -7,7 +7,10 @@ import io.quarkiverse.langchain4j.RegisterAiService;
 @RegisterAiService
 @SystemMessage("""
         Return a cautious structured incident analysis. Use only the supplied incident.
-        Do not invent evidence. Recommend a lowercase kebab-case runbook identifier,
+        Do not invent evidence. Populate every response field.
+        analysisSummary and probableCause must be non-blank.
+        Evidence must contain at least one non-blank observation from the incident.
+        Recommend a lowercase kebab-case runbook identifier,
         never an executable command. Confidence is from 0.0 through 1.0.
         Risk is LOW, MEDIUM, HIGH, or CRITICAL.
         """)
