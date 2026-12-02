@@ -42,3 +42,26 @@ The fallback assigns `MEDIUM` so the workflow has three concise branches. Routin
 | [`incidents/inventory-mismatch.json`](incidents/inventory-mismatch.json) | `MEDIUM` | `MANUAL_REVIEW` |
 
 Every `incidentId` remains a domain identifier independent of the workflow engine's instance identifier.
+
+## Stage 3 AI-assisted analysis contract
+
+Stage 3 preserves the complete deterministic triage state and adds advisory
+analysis. The model cannot change `severity` or `triageRoute` and never returns
+an executable remediation command.
+
+The [`ai-analysis/`](ai-analysis/) fixtures isolate the probabilistic boundary
+from deterministic tests:
+
+| Fixture | Expected result | Reason |
+|---|---|---|
+| [`accepted-payment-analysis.json`](ai-analysis/accepted-payment-analysis.json) | `ACCEPTED` / `ANALYSIS_READY` | All schema and Java domain constraints pass |
+| [`invalid-payment-analysis.json`](ai-analysis/invalid-payment-analysis.json) | `INVALID` / `MANUAL_ANALYSIS_REQUIRED` | The runbook identifier is not lowercase kebab-case |
+
+Model refusal and provider failure have no response fixture because no
+analysis is accepted. Deterministic substitutes represent them as
+`UNAVAILABLE` with `MODEL_REFUSED` or `PROVIDER_ERROR`, and Quarkus Flow routes
+both to `MANUAL_ANALYSIS_REQUIRED`.
+
+The complete field, validation, state-transition, and ownership contract is
+documented in the
+[Stage 3 AI-assisted analysis contract](../docs/architecture/stage-3-ai-analysis-contract.md).
