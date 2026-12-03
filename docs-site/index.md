@@ -4,6 +4,25 @@ Build one evolving incident workflow while learning how Quarkus Flow makes
 tasks, state transitions, integration boundaries, validation, and fallback
 behavior explicit.
 
+## What Quarkus Flow does
+
+Quarkus Flow lets Java applications define and run stateful workflows whose
+orchestration remains visible in the application model. A workflow describes
+how work moves from one named task to the next while carrying its data forward.
+
+In practice, a Flow makes the important coordination decisions explicit:
+
+- **tasks** identify each unit of work;
+- **workflow state** records the input and the result of each step;
+- **transitions and branches** show what runs next and why;
+- **integration boundaries** isolate calls to Java services, AI models, or
+  external systems; and
+- **validation and fallback paths** keep failures visible and controlled.
+
+The labs build these ideas incrementally in one incident-triage application,
+starting with a state update, adding deterministic routing, and then introducing
+a bounded AI analysis step with validation and fallback.
+
 ## Available labs
 
 | Stage | What you will learn | Time |

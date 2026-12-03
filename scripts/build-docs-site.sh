@@ -6,9 +6,10 @@ source_dir="$repo_root/.pages-src"
 site_dir="$repo_root/site"
 
 rm -rf "$source_dir" "$site_dir"
-mkdir -p "$source_dir/labs"
+mkdir -p "$source_dir/labs" "$source_dir/stylesheets"
 
 cp "$repo_root/docs-site/index.md" "$source_dir/index.md"
+cp "$repo_root/docs-site/stylesheets/extra.css" "$source_dir/stylesheets/extra.css"
 for stage in \
   01-first-workflow \
   02-deterministic-triage \

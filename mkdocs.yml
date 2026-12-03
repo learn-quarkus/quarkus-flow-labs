@@ -12,6 +12,9 @@ theme:
   name: readthedocs
   highlightjs: true
 
+extra_css:
+  - stylesheets/extra.css
+
 nav:
   - Home: index.md
   - "Stage 1 · First workflow": labs/01-first-workflow/README.md
