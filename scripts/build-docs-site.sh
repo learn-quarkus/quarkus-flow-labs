@@ -14,7 +14,8 @@ for stage in \
   01-first-workflow \
   02-deterministic-triage \
   03-ai-assisted-analysis \
-  04-event-driven-approval
+  04-event-driven-approval \
+  05-durable-execution
 do
   cp -R "$repo_root/labs/$stage" "$source_dir/labs/$stage"
 done

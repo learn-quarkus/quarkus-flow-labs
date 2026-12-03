@@ -49,4 +49,5 @@ nav:
       - "Stage 2 · Deterministic triage": labs/02-deterministic-triage/README.md
       - "Stage 3 · AI-assisted analysis": labs/03-ai-assisted-analysis/README.md
       - "Stage 4 · Event-driven approval": labs/04-event-driven-approval/README.md
+      - "Stage 5 · Durable recovery": labs/05-durable-execution/README.md
 
