@@ -27,6 +27,9 @@ class IncidentWorkflowAnalysisTest {
     DeterministicIncidentAiService aiService;
 
     @Inject
+    IncidentAnalysisService analysisService;
+
+    @Inject
     ObjectMapper objectMapper;
 
     @BeforeEach
@@ -38,7 +41,15 @@ class IncidentWorkflowAnalysisTest {
     void acceptsValidatedAnalysisWithoutChangingDeterministicTriage() throws IOException {
         IncidentAnalysis analysis = loadAnalysis("accepted-payment-analysis.json");
         aiService.respondWith(analysis);
-        AnalyzedIncident result = startPaymentIncident();
+        TriagedIncident incident = new TriagedIncident(
+                "INC-2001",
+                "payments",
+                "Payment authorization failed repeatedly.",
+                Severity.CRITICAL,
+                TriageRoute.IMMEDIATE_RESPONSE);
+        AnalysisOutcome outcome = analysisService.validateAnalysis(
+                analysisService.requestAnalysis(incident));
+        AnalyzedIncident result = analysisService.analysisReady(outcome);
         assertPreservedCriticalTriage(result);
         assertEquals(analysis, result.analysis());
         assertEquals(AnalysisStatus.ACCEPTED, result.analysisStatus());

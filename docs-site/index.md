@@ -30,6 +30,7 @@ a bounded AI analysis step with validation and fallback.
 | [1 · First workflow](labs/01-first-workflow/README.md) | Define, execute, and inspect a Java DSL workflow | 10 minutes |
 | [2 · Deterministic triage](labs/02-deterministic-triage/README.md) | Add visible classification and routing decisions | 15 minutes |
 | [3 · AI-assisted analysis](labs/03-ai-assisted-analysis/README.md) | Bound an AI call with typed output, deterministic validation, and fallback | 15 minutes |
+| [4 · Event-driven approval](labs/04-event-driven-approval/README.md) | Emit an approval event, wait, correlate the callback, and route the decision | 20 minutes |
 
 Each stage starts from an immutable Git checkpoint. The lab guides identify
 the checkpoint, prepared scaffolding, participant work, and validation steps.
@@ -39,8 +40,11 @@ the checkpoint, prepared scaffolding, participant work, and validation steps.
 - Git
 - OpenJDK 21 or newer
 - A terminal and Java-capable editor
+- Podman for Stage 4's Kafka Dev Service
 
 The Maven Wrapper and required project dependencies are supplied by the
 repository. Stage 3 can be completed and validated without an API key,
 network access, or model cost; its live model check is optional.
+Stage 4 also needs no API key, but Podman must be running. Pull the Kafka image
+before timing the exercise.
 
