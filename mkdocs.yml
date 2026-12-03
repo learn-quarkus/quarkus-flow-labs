@@ -9,8 +9,11 @@ site_dir: site
 strict: true
 
 theme:
-  name: mkdocs
-  highlightjs: true
+  name: material
+  features:
+    - navigation.expand
+    - navigation.tracking
+    - toc.follow
 
 extra_css:
   - stylesheets/extra.css
