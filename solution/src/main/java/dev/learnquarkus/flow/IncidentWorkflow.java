@@ -31,14 +31,17 @@ public class IncidentWorkflow extends Flow {
     private final IncidentClassifier classifier;
     private final IncidentAnalysisService analysisService;
     private final IncidentApprovalService approvalService;
+    private final IncidentReviewStore reviewStore;
 
     public IncidentWorkflow(
             IncidentClassifier classifier,
             IncidentAnalysisService analysisService,
-            IncidentApprovalService approvalService) {
+            IncidentApprovalService approvalService,
+            IncidentReviewStore reviewStore) {
         this.classifier = classifier;
         this.analysisService = analysisService;
         this.approvalService = approvalService;
+        this.reviewStore = reviewStore;
     }
 
     @Override
@@ -113,11 +116,16 @@ public class IncidentWorkflow extends Flow {
                                 "approvalAccepted",
                                 approvalService::approved,
                                 ApprovalReview.class,
-                                ReviewedIncident.class).then(FlowDirectiveEnum.END),
+                                ReviewedIncident.class).then("recordApprovalResult"),
                         function(
                                 "approvalRejected",
                                 approvalService::rejected,
                                 ApprovalReview.class,
+                                ReviewedIncident.class).then("recordApprovalResult"),
+                        function(
+                                "recordApprovalResult",
+                                reviewStore::record,
+                                ReviewedIncident.class,
                                 ReviewedIncident.class).then(FlowDirectiveEnum.END),
                         function(
                                 "manualAnalysisReview",

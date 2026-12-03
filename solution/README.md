@@ -10,9 +10,11 @@ The solution uses:
 
 - OpenJDK 21 or newer, compiling to Java 21 bytecode;
 - Maven 3.9.10 through the supplied wrapper;
-- Quarkus 3.40.1.2; and
-- Quarkus Flow 1.4.0; and
-- Quarkus LangChain4j 1.15.1 with the OpenAI provider.
+- Quarkus 3.40.1.2;
+- Quarkus Flow 1.4.0;
+- Quarkus LangChain4j 1.15.1 with the OpenAI provider;
+- Kafka supplied by Quarkus Dev Services; and
+- PostgreSQL-backed Quarkus Flow persistence supplied by Dev Services.
 
 Confirm the toolchain and build the current solution from this directory:
 
@@ -26,5 +28,8 @@ live run reads `OPENAI_API_KEY` from the environment. Default tests use a CDI
 alternative and a known fake test key, so `./mvnw verify` makes no provider
 request and consumes no API credit. Request and response logging are disabled.
 
-Stages 1 through 3 start no container infrastructure. Podman is not required
-until a later stage explicitly introduces a Dev Service.
+Stage 4 adds Kafka, and Stage 5 adds PostgreSQL persistence. Both services are
+provisioned automatically through Podman-backed Quarkus Dev Services; no local
+broker, database, connection URL, or credentials are required. The Stage 5
+interactive walkthrough uses the `recovery` profile, whose deterministic AI
+substitute keeps the restart exercise offline and free of model cost.
