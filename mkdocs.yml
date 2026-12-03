@@ -1,0 +1,20 @@
+site_name: Quarkus Flow Labs
+site_description: Hands-on labs for building visible, teachable workflows with Quarkus Flow
+site_url: https://learn-quarkus.github.io/quarkus-flow-labs/
+repo_url: https://github.com/learn-quarkus/quarkus-flow-labs
+repo_name: learn-quarkus/quarkus-flow-labs
+
+docs_dir: .pages-src
+site_dir: site
+strict: true
+
+theme:
+  name: readthedocs
+  highlightjs: true
+
+nav:
+  - Home: index.md
+  - "Stage 1 · First workflow": labs/01-first-workflow/README.md
+  - "Stage 2 · Deterministic triage": labs/02-deterministic-triage/README.md
+  - "Stage 3 · AI-assisted analysis": labs/03-ai-assisted-analysis/README.md
+
