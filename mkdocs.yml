@@ -9,7 +9,7 @@ site_dir: site
 strict: true
 
 theme:
-  name: readthedocs
+  name: mkdocs
   highlightjs: true
 
 extra_css:
