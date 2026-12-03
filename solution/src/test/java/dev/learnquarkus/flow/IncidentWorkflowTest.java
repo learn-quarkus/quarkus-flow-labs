@@ -9,6 +9,7 @@ import java.util.Map;
 
 import jakarta.inject.Inject;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -24,6 +25,17 @@ class IncidentWorkflowTest {
 
     @Inject
     ObjectMapper objectMapper;
+
+    @Inject
+    DeterministicIncidentAiService aiService;
+
+    @BeforeEach
+    void configureManualAnalysisPath() throws IOException {
+        Path fixture = Path.of(
+                "..", "scenarios", "ai-analysis", "invalid-payment-analysis.json");
+        aiService.reset();
+        aiService.respondWith(objectMapper.readValue(fixture.toFile(), IncidentAnalysis.class));
+    }
 
     @Test
     void routesCriticalIncidentsToImmediateResponse() throws IOException {
@@ -55,9 +67,9 @@ class IncidentWorkflowTest {
             TriageRoute expectedRoute) throws IOException {
         Incident incident = loadIncident(fixture);
 
-        TriagedIncident result = workflow.startInstance(incident)
+        AnalyzedIncident result = workflow.startInstance(incident)
                 .await().atMost(Duration.ofSeconds(10))
-                .as(TriagedIncident.class)
+                .as(AnalyzedIncident.class)
                 .orElseThrow();
 
         assertEquals(incident.incidentId(), result.incidentId());

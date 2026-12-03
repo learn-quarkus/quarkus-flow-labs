@@ -48,4 +48,5 @@ nav:
       - "Stage 1 · First workflow": labs/01-first-workflow/README.md
       - "Stage 2 · Deterministic triage": labs/02-deterministic-triage/README.md
       - "Stage 3 · AI-assisted analysis": labs/03-ai-assisted-analysis/README.md
+      - "Stage 4 · Event-driven approval": labs/04-event-driven-approval/README.md
 
