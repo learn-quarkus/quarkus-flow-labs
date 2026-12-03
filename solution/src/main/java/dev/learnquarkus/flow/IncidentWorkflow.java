@@ -17,9 +17,13 @@ import io.serverlessworkflow.api.types.Workflow;
 public class IncidentWorkflow extends Flow {
 
     private final IncidentClassifier classifier;
+    private final IncidentAnalysisService analysisService;
 
-    public IncidentWorkflow(IncidentClassifier classifier) {
+    public IncidentWorkflow(
+            IncidentClassifier classifier,
+            IncidentAnalysisService analysisService) {
         this.classifier = classifier;
+        this.analysisService = analysisService;
     }
 
     @Override
@@ -44,7 +48,34 @@ public class IncidentWorkflow extends Flow {
                                 caseDefault("manualReview")),
                         routeTask("immediateResponse", TriageRoute.IMMEDIATE_RESPONSE),
                         routeTask("priorityReview", TriageRoute.PRIORITY_REVIEW),
-                        routeTask("manualReview", TriageRoute.MANUAL_REVIEW))
+                        routeTask("manualReview", TriageRoute.MANUAL_REVIEW),
+                        function(
+                                "requestAiAnalysis",
+                                analysisService::requestAnalysis,
+                                TriagedIncident.class,
+                                AnalysisRequest.class),
+                        function(
+                                "validateAiAnalysis",
+                                analysisService::validateAnalysis,
+                                AnalysisRequest.class,
+                                AnalysisOutcome.class),
+                        switchCase(
+                                "routeByAnalysisStatus",
+                                caseOf(
+                                        outcome -> outcome.analysisStatus() == AnalysisStatus.ACCEPTED,
+                                        AnalysisOutcome.class)
+                                        .then("analysisReady"),
+                                caseDefault("manualAnalysisReview")),
+                        function(
+                                "analysisReady",
+                                analysisService::analysisReady,
+                                AnalysisOutcome.class,
+                                AnalyzedIncident.class).then(FlowDirectiveEnum.END),
+                        function(
+                                "manualAnalysisReview",
+                                analysisService::manualAnalysisRequired,
+                                AnalysisOutcome.class,
+                                AnalyzedIncident.class).then(FlowDirectiveEnum.END))
                 .build();
     }
 
@@ -53,6 +84,6 @@ public class IncidentWorkflow extends Flow {
                 taskName,
                 task -> task
                         .expr("${ . + { triageRoute: \"" + route + "\" } }")
-                        .then(FlowDirectiveEnum.END));
+                        .then("requestAiAnalysis"));
     }
 }
